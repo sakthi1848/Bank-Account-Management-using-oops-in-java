@@ -7,7 +7,6 @@ An object-oriented Java console application demonstrating abstraction and inheri
 - **Repository:** https://github.com/sakthi1848/Bank-Account-Management-using-oops-in-java
 - **Main Source File:** [Main.java](https://github.com/sakthi1848/Bank-Account-Management-using-oops-in-java/blob/main/Main.java)
 - **Author Profile:** https://github.com/sakthi1848
-- **Web Showcase Hub:** https://sakthi1848.github.io/WebInterface---Projects/
 
 ## ✨ Key Features
 
@@ -48,5 +47,4 @@ java Main
 
 - **Sakthivel S**
 - **GitHub:** [@sakthi1848](https://github.com/sakthi1848)
-- **Project Hub:** [Web Projects Showcase](https://sakthi1848.github.io/WebInterface---Projects/)
 - **Department:** B.E. CSE — Cyber Security
