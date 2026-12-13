@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Account Management (Java OOP) — Sakthivel S</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: rgba(15, 23, 42, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --success: #10b981;
+      --danger: #f43f5e;
+      --warn: #f59e0b;
+      --input: #090e1a;
+    }
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --card: rgba(255, 255, 255, 0.94);
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #64748b;
+      --input: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.14), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1120px; margin: 0 auto; padding: 0.9rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .badge {
+      padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      color: var(--accent); font-family: "JetBrains Mono", monospace;
+    }
+    .nav-links { display: flex; gap: 0.55rem; align-items: center; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      text-decoration: none; color: var(--text); background: rgba(148,163,184,0.08);
+      border: 1px solid var(--border); cursor: pointer; font-family: inherit;
+    }
+    .pill:hover { border-color: var(--accent); }
+    .pill.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    main { max-width: 1120px; margin: 0 auto; padding: 1.75rem 1.25rem 3rem; }
+    .hero { margin-bottom: 1.5rem; }
+    .hero h1 { font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { color: var(--muted); margin-top: 0.35rem; font-size: 0.96rem; }
+    .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.25rem; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.25rem; box-shadow: 0 14px 32px -18px rgba(0,0,0,0.6);
+    }
+    .card h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; }
+    label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    input, select, textarea {
+      width: 100%; padding: 0.6rem 0.75rem; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--input); color: var(--text); font-family: inherit; font-size: 0.9rem; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .btn-row { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: 0.85rem; }
+    button.btn {
+      padding: 0.6rem 1rem; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(148,163,184,0.1); color: var(--text); font-family: inherit; font-size: 0.86rem;
+      font-weight: 700; cursor: pointer; transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    button.btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    button.btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    button.btn.success { background: var(--success); color: #fff; border-color: transparent; }
+    button.btn.danger { background: var(--danger); color: #fff; border-color: transparent; }
+    button.btn.warn { background: var(--warn); color: #111827; border-color: transparent; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+    .stat { padding: 0.8rem; border-radius: 12px; border: 1px solid var(--border); background: rgba(148,163,184,0.05); }
+    .stat .val { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+    .stat .lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 0.6rem 0.55rem; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+    .console {
+      background: #020617; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.2);
+      border-radius: 12px; padding: 0.9rem; font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem; line-height: 1.55; min-height: 220px; max-height: 360px;
+      overflow-y: auto; white-space: pre-wrap;
+    }
+    .msg { margin-top: 0.65rem; font-size: 0.86rem; font-weight: 600; min-height: 1.2em; }
+    .ok { color: var(--success); } .err { color: var(--danger); }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+    .tag { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 8px; font-size: 0.75rem; font-weight: 700; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+    .empty { color: var(--muted); font-size: 0.88rem; padding: 0.75rem 0; }
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 1.5rem 1rem 2rem; }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <span class="badge">Java OOP</span>
+        <strong>Bank Account Management (Java OOP)</strong>
+      </div>
+      <div class="nav-links">
+        <button type="button" class="pill" id="themeBtn" aria-label="Toggle theme">🌙</button>
+        <a class="pill" href="https://github.com/sakthi1848/Bank-Account-Management-using-oops-in-java/blob/main/Main.java" target="_blank" rel="noopener noreferrer">&lt;/&gt; Main.java</a>
+        <a class="pill primary" href="https://github.com/sakthi1848/Bank-Account-Management-using-oops-in-java" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Bank Account Management (Java OOP)</h1>
+      <p>Interactive SavingsAccount simulator based on abstract BankAccount class (deposit, withdraw, balance & details).</p>
+    </section>
+    
+      <div class="grid">
+        <div class="card">
+          <h2>SavingsAccount Operations</h2>
+          <div class="form-grid">
+            <div><label>Account Number</label><input id="accNo" value="SAV-1001" /></div>
+            <div><label>Account Holder</label><input id="accName" value="Sakthivel S" /></div>
+            <div><label>Initial Balance ($)</label><input id="accBal" type="number" step="0.01" value="1500" /></div>
+            <div><label>Account Type</label><input id="accType" value="Savings" /></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary" id="createBtn">Create / Reset Account</button>
+          </div>
+          <hr class="divider" />
+          <div class="form-grid">
+            <div><label>Deposit Amount ($)</label><input id="depAmt" type="number" step="0.01" value="250" /></div>
+            <div><label>Withdrawal Amount ($)</label><input id="witAmt" type="number" step="0.01" value="100" /></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn success" id="depBtn">Deposit</button>
+            <button class="btn warn" id="witBtn">Withdraw</button>
+            <button class="btn" id="detailsBtn">Display Account Details</button>
+          </div>
+          <div id="statusMsg" class="msg"></div>
+          <hr class="divider" />
+          <div id="summaryBox" class="stats-row"></div>
+        </div>
+        <div class="card">
+          <h2>Java Console Output <button class="btn" onclick="clearConsole()">Clear</button></h2>
+          <div id="consoleOut" class="console"></div>
+        </div>
+      </div>
+  </main>
+
+  <footer>
+    Built by <strong>Sakthivel S</strong> (<a href="https://github.com/sakthi1848" target="_blank" rel="noopener noreferrer">@sakthi1848</a>) •
+    <a href="https://github.com/sakthi1848/Bank-Account-Management-using-oops-in-java" target="_blank" rel="noopener noreferrer">Repository</a> •
+    <a href="https://github.com/sakthi1848/Bank-Account-Management-using-oops-in-java/blob/main/Main.java" target="_blank" rel="noopener noreferrer">Source: Main.java</a>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("demoTheme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    themeBtn.textContent = savedTheme === "dark" ? "🌙" : "☀️";
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("demoTheme", next);
+      themeBtn.textContent = next === "dark" ? "🌙" : "☀️";
+    });
+    function logConsole(text) {
+      const el = document.getElementById("consoleOut");
+      if (!el) return;
+      el.textContent += (el.textContent ? "\n" : "") + text;
+      el.scrollTop = el.scrollHeight;
+    }
+    function clearConsole() {
+      const el = document.getElementById("consoleOut");
+      if (el) el.textContent = "";
+    }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    
+      class BankAccount {
+        constructor(accountNumber, accountHolderName, balance, accountType) {
+          this.accountNumber = accountNumber;
+          this.accountHolderName = accountHolderName;
+          this.balance = Math.max(0, Number(balance) || 0);
+          this.accountType = accountType;
+        }
+        getBalance() { return this.balance; }
+        addBalance(amount) { this.balance += amount; }
+        subtractBalance(amount) { this.balance -= amount; }
+        displayAccountDetails() {
+          logConsole("Account Details:");
+          logConsole("Account Number: " + this.accountNumber);
+          logConsole("Account Holder Name: " + this.accountHolderName);
+          logConsole("Account Type: " + this.accountType);
+          logConsole("Balance: $" + this.balance.toFixed(2));
+        }
+      }
+      class SavingsAccount extends BankAccount {
+        deposit(amount) {
+          if (amount > 0) {
+            this.addBalance(amount);
+            const msg = "Deposit Successful. Updated Balance: $" + this.getBalance().toFixed(2);
+            logConsole(msg);
+            return { ok: true, msg };
+          }
+          const msg = "Invalid Transaction: Deposit amount must be positive.";
+          logConsole(msg);
+          return { ok: false, msg };
+        }
+        withdraw(amount) {
+          if (amount > 0 && amount <= this.getBalance()) {
+            this.subtractBalance(amount);
+            const msg = "Withdrawal Successful. Updated Balance: $" + this.getBalance().toFixed(2);
+            logConsole(msg);
+            return { ok: true, msg };
+          }
+          const msg = "Invalid Transaction: Insufficient funds or invalid amount.";
+          logConsole(msg);
+          return { ok: false, msg };
+        }
+      }
+      let account = null;
+      function renderSummary() {
+        if (!account) return;
+        document.getElementById("summaryBox").innerHTML = `
+          <div class="stat"><div class="val">$${account.getBalance().toFixed(2)}</div><div class="lbl">Balance</div></div>
+          <div class="stat"><div class="val">${escapeHtml(account.accountNumber)}</div><div class="lbl">Account No</div></div>
+          <div class="stat"><div class="val">${escapeHtml(account.accountHolderName)}</div><div class="lbl">Holder</div></div>
+          <div class="stat"><div class="val">${escapeHtml(account.accountType)}</div><div class="lbl">Type</div></div>`;
+      }
+      function setStatus(res) {
+        const el = document.getElementById("statusMsg");
+        el.textContent = res.msg;
+        el.className = "msg " + (res.ok ? "ok" : "err");
+      }
+      function initAccount() {
+        const no = document.getElementById("accNo").value.trim();
+        const name = document.getElementById("accName").value.trim();
+        const bal = parseFloat(document.getElementById("accBal").value);
+        const type = document.getElementById("accType").value.trim();
+        if (!no || !name || !type || isNaN(bal) || bal < 0) {
+          setStatus({ ok: false, msg: "Please provide valid non-empty inputs and non-negative initial balance." });
+          return;
+        }
+        account = new SavingsAccount(no, name, bal, type);
+        clearConsole();
+        account.displayAccountDetails();
+        renderSummary();
+        setStatus({ ok: true, msg: "SavingsAccount initialized." });
+      }
+      document.getElementById("createBtn").addEventListener("click", initAccount);
+      document.getElementById("depBtn").addEventListener("click", () => {
+        if (!account) return;
+        setStatus(account.deposit(parseFloat(document.getElementById("depAmt").value)));
+        renderSummary();
+      });
+      document.getElementById("witBtn").addEventListener("click", () => {
+        if (!account) return;
+        setStatus(account.withdraw(parseFloat(document.getElementById("witAmt").value)));
+        renderSummary();
+      });
+      document.getElementById("detailsBtn").addEventListener("click", () => account && account.displayAccountDetails());
+      initAccount();
+    
+  </script>
+</body>
+</html>
